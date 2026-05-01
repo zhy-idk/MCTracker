@@ -1,6 +1,6 @@
 package com.example.mctracker
 
-class HistoryItem(
+class HistoryModel(
     val refuelDate: String,
     val distance: String,
     val fuelAmount: String,

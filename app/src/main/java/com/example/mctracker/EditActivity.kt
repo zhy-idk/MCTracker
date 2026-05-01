@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.MotionEvent
 import android.widget.Button
 import android.widget.EditText
@@ -36,10 +35,10 @@ class EditActivity : AppCompatActivity() {
             insets
         }
 
-        etDate = findViewById(R.id.etDate)
-        etOdo = findViewById(R.id.etOdo)
-        etLiters = findViewById(R.id.etLiters)
-        etPrice = findViewById(R.id.etPrice)
+        etDate = findViewById(R.id.etCurrent)
+        etOdo = findViewById(R.id.etWeek)
+        etLiters = findViewById(R.id.etMonth)
+        etPrice = findViewById(R.id.etYear)
         buttonRecord = findViewById(R.id.buttonRecord)
         tvPosition = findViewById(R.id.tvPosition)
 

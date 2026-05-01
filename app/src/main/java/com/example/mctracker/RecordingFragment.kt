@@ -15,7 +15,7 @@ import androidx.fragment.app.Fragment
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-class Recording : Fragment(R.layout.fragment_recording) {
+class RecordingFragment : Fragment(R.layout.fragment_recording) {
     lateinit var etDate: EditText
     lateinit var etOdo: EditText
     lateinit var etLiters: EditText
@@ -25,10 +25,10 @@ class Recording : Fragment(R.layout.fragment_recording) {
     @SuppressLint("ClickableViewAccessibility")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        etDate = view.findViewById(R.id.etDate)
-        etOdo = view.findViewById(R.id.etOdo)
-        etLiters = view.findViewById(R.id.etLiters)
-        etPrice = view.findViewById(R.id.etPrice)
+        etDate = view.findViewById(R.id.etCurrent)
+        etOdo = view.findViewById(R.id.etWeek)
+        etLiters = view.findViewById(R.id.etMonth)
+        etPrice = view.findViewById(R.id.etYear)
         buttonRecord = view.findViewById(R.id.buttonRecord)
 
         val sharedPreferences = requireContext().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
@@ -40,15 +40,13 @@ class Recording : Fragment(R.layout.fragment_recording) {
 
         etDate.setText(current.toString())
 
-        etDate.setOnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_UP) {
-                val intent = Intent(requireContext(), DateSelectActivity::class.java)
-                activityResultLauncher.launch(intent)
-                true // Consume the event
-            } else {
-                false // Allow other touch processing (e.g., focus)
+        etDate.setOnClickListener {
+            val dialog = ModalFragment { selectedDate ->
+                etDate.setText(selectedDate)
             }
+            dialog.show(parentFragmentManager, "modalDatePicker")
         }
+
 
         buttonRecord.setOnClickListener {
             if (etOdo.text.toString() != "" && etLiters.text.toString() != "" && etPrice.text.toString() != "") {

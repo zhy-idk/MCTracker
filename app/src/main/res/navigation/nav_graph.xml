@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/RecordFragment">
+    <fragment
+        android:id="@+id/RecordFragment"
+        android:name="com.example.mctracker.RecordingFragment"
+        android:label="fragment_recording"
+        tools:layout="@layout/fragment_recording" />
+    <fragment
+        android:id="@+id/HistoryFragment"
+        android:name="com.example.mctracker.HistoryFragment"
+        android:label="fragment_history"
+        tools:layout="@layout/fragment_history" />
+    <fragment
+        android:id="@+id/DatasFragment"
+        android:name="com.example.mctracker.Datas"
+        android:label="fragment_datas"
+        tools:layout="@layout/fragment_datas" />
+    <dialog
+        android:id="@+id/modalFragment"
+        android:name="com.example.mctracker.ModalFragment"
+        android:label="fragment_modal"
+        tools:layout="@layout/fragment_modal" />
+</navigation>

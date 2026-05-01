@@ -6,14 +6,13 @@ import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-class History : Fragment(R.layout.fragment_history) {
-    val odoList: ArrayList<HistoryItem> = ArrayList()
+class HistoryFragment : Fragment(R.layout.fragment_history) {
+    val odoList: ArrayList<HistoryModel> = ArrayList()
     lateinit var recyclerView: RecyclerView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -34,7 +33,7 @@ class History : Fragment(R.layout.fragment_history) {
         val sharedPreferences = requireContext().getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
         recyclerView = view?.findViewById(R.id.recyclerView)!!
 
-        val size = sharedPreferences.getAll().size
+        val size = sharedPreferences.all.size
 
         if (size == odoList.size) {
             Log.d("size_check", "test")
@@ -49,8 +48,8 @@ class History : Fragment(R.layout.fragment_history) {
                     sharedPreferences.getStringSet(i.toString(), setOf("0,none,none,none"))
                 testing?.forEach { item ->
                     val test = item.split(",")
-                    Log.d("test_in", "${size.toString()} ${i}")
-                    odoList.add(i, HistoryItem(test[0], test[1], test[2], test[3]))
+                    Log.d("test_in", "${size.toString()} $i")
+                    odoList.add(i, HistoryModel(test[0], test[1], test[2], test[3]))
                 }
             }
 

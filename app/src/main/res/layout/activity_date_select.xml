@@ -10,12 +10,12 @@
     tools:context=".DateSelectActivity">
 
     <CalendarView
-        android:id="@+id/calendarView"
+        android:id="@+id/calendarViews"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />
 
     <Button
-        android:id="@+id/buttonSelect"
+        android:id="@+id/buttonSelects"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Select" />

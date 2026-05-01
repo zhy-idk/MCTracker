@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 
-class MyAdapter(private val examList: MutableList<HistoryItem>) :
+class MyAdapter(private val examList: MutableList<HistoryModel>) :
     RecyclerView.Adapter<MyAdapter.MyViewHolder>() {
 
     private lateinit var mListener: OnItemClickListener
